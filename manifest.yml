@@ -1,0 +1,8 @@
+---
+applications:
+  - name: rising-waters
+    memory: 256M
+    instances: 1
+    buildpack: python_buildpack
+    command: python app.py
+    random-route: true

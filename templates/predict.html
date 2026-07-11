@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Predict Flood Risk{% endblock %}
+
+{% block content %}
+<section class="predict-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="card form-card">
+                <div class="form-header">
+                    <h2>🌧️ Flood Risk Prediction</h2>
+                    <p>Enter current meteorological readings to predict flood probability</p>
+                </div>
+
+                <form id="prediction-form" method="POST" action="/predict">
+                    <div class="form-grid">
+                        <!-- Annual Rainfall -->
+                        <div class="form-group">
+                            <label for="annual_rainfall">
+                                Annual Rainfall <span class="unit">(mm)</span>
+                            </label>
+                            <input type="number" id="annual_rainfall" name="annual_rainfall"
+                                   step="0.1" min="600" max="3800"
+                                   placeholder="e.g., 1850" required
+                                   value="{{ request.form.get('annual_rainfall', '') }}">
+                            <div class="input-hint">Range: 600 – 3800</div>
+                        </div>
+
+                        <!-- Monsoon Rainfall -->
+                        <div class="form-group">
+                            <label for="monsoon_rainfall">
+                                Monsoon Rainfall <span class="unit">(mm)</span>
+                            </label>
+                            <input type="number" id="monsoon_rainfall" name="monsoon_rainfall"
+                                   step="0.1" min="100" max="2500"
+                                   placeholder="e.g., 950" required
+                                   value="{{ request.form.get('monsoon_rainfall', '') }}">
+                            <div class="input-hint">Range: 100 – 2500</div>
+                        </div>
+
+                        <!-- Winter Rainfall -->
+                        <div class="form-group">
+                            <label for="winter_rainfall">
+                                Winter Rainfall <span class="unit">(mm)</span>
+                            </label>
+                            <input type="number" id="winter_rainfall" name="winter_rainfall"
+                                   step="0.1" min="10" max="800"
+                                   placeholder="e.g., 200" required
+                                   value="{{ request.form.get('winter_rainfall', '') }}">
+                            <div class="input-hint">Range: 10 – 800</div>
+                        </div>
+
+                        <!-- Spring Rainfall -->
+                        <div class="form-group">
+                            <label for="spring_rainfall">
+                                Spring Rainfall <span class="unit">(mm)</span>
+                            </label>
+                            <input type="number" id="spring_rainfall" name="spring_rainfall"
+                                   step="0.1" min="20" max="1000"
+                                   placeholder="e.g., 350" required
+                                   value="{{ request.form.get('spring_rainfall', '') }}">
+                            <div class="input-hint">Range: 20 – 1000</div>
+                        </div>
+
+                        <!-- Cloud Cover -->
+                        <div class="form-group">
+                            <label for="cloud_cover">
+                                Cloud Cover <span class="unit">(%)</span>
+                            </label>
+                            <input type="number" id="cloud_cover" name="cloud_cover"
+                                   step="0.1" min="5" max="100"
+                                   placeholder="e.g., 65" required
+                                   value="{{ request.form.get('cloud_cover', '') }}">
+                            <div class="input-hint">Range: 5 – 100</div>
+                        </div>
+
+                        <!-- Temperature -->
+                        <div class="form-group">
+                            <label for="temperature">
+                                Temperature <span class="unit">(°C)</span>
+                            </label>
+                            <input type="number" id="temperature" name="temperature"
+                                   step="0.1" min="10" max="48"
+                                   placeholder="e.g., 28" required
+                                   value="{{ request.form.get('temperature', '') }}">
+                            <div class="input-hint">Range: 10 – 48</div>
+                        </div>
+
+                        <!-- Humidity -->
+                        <div class="form-group">
+                            <label for="humidity">
+                                Humidity <span class="unit">(%)</span>
+                            </label>
+                            <input type="number" id="humidity" name="humidity"
+                                   step="0.1" min="20" max="100"
+                                   placeholder="e.g., 78" required
+                                   value="{{ request.form.get('humidity', '') }}">
+                            <div class="input-hint">Range: 20 – 100</div>
+                        </div>
+
+                        <!-- River Discharge -->
+                        <div class="form-group">
+                            <label for="river_discharge">
+                                River Discharge <span class="unit">(m³/s)</span>
+                            </label>
+                            <input type="number" id="river_discharge" name="river_discharge"
+                                   step="0.1" min="50" max="6000"
+                                   placeholder="e.g., 1500" required
+                                   value="{{ request.form.get('river_discharge', '') }}">
+                            <div class="input-hint">Range: 50 – 6000</div>
+                        </div>
+
+                        <!-- Water Level -->
+                        <div class="form-group">
+                            <label for="water_level">
+                                Water Level <span class="unit">(m)</span>
+                            </label>
+                            <input type="number" id="water_level" name="water_level"
+                                   step="0.01" min="0.5" max="15"
+                                   placeholder="e.g., 4.5" required
+                                   value="{{ request.form.get('water_level', '') }}">
+                            <div class="input-hint">Range: 0.5 – 15</div>
+                        </div>
+
+                        <!-- Elevation -->
+                        <div class="form-group">
+                            <label for="elevation">
+                                Elevation <span class="unit">(m)</span>
+                            </label>
+                            <input type="number" id="elevation" name="elevation"
+                                   step="0.1" min="1" max="900"
+                                   placeholder="e.g., 45" required
+                                   value="{{ request.form.get('elevation', '') }}">
+                            <div class="input-hint">Range: 1 – 900</div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+                            🔍 Analyze Flood Risk
+                            <span class="spinner"></span>
+                        </button>
+                        <button type="reset" class="btn btn-outline btn-lg" id="reset-btn">
+                            ↺ Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

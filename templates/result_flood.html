@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}⚠️ Flood Alert{% endblock %}
+
+{% block content %}
+<section class="result-section">
+    <div class="container">
+        <div class="card result-card" style="border-color: rgba(239, 68, 68, 0.3); box-shadow: 0 0 60px rgba(239, 68, 68, 0.1);">
+
+            <!-- Alert Icon -->
+            <div class="result-icon danger">⚠️</div>
+
+            <!-- Title -->
+            <h2 class="result-title danger">Flood Risk Detected</h2>
+            <p class="result-subtitle">
+                Based on the meteorological data provided, our model predicts a
+                <strong>high probability of flooding</strong>. Immediate precautionary
+                measures are recommended.
+            </p>
+
+            <!-- Confidence Bar -->
+            <div style="text-align: left; margin-bottom: 0.3rem;">
+                <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Flood Confidence
+                </span>
+                <span style="float: right; font-family: 'JetBrains Mono', monospace; color: var(--accent-red-light); font-weight: 600;">
+                    {{ confidence }}%
+                </span>
+            </div>
+            <div class="confidence-bar">
+                <div class="confidence-fill danger" data-width="{{ confidence }}" style="width: {{ confidence }}%;"></div>
+            </div>
+
+            <!-- Input Summary -->
+            <div class="result-details">
+                <h4>📋 Input Parameters Summary</h4>
+                <div class="detail-row">
+                    <span class="detail-label">Annual Rainfall</span>
+                    <span class="detail-value">{{ inputs.annual_rainfall }} mm</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Monsoon Rainfall</span>
+                    <span class="detail-value">{{ inputs.monsoon_rainfall }} mm</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Winter Rainfall</span>
+                    <span class="detail-value">{{ inputs.winter_rainfall }} mm</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Spring Rainfall</span>
+                    <span class="detail-value">{{ inputs.spring_rainfall }} mm</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Cloud Cover</span>
+                    <span class="detail-value">{{ inputs.cloud_cover }}%</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Temperature</span>
+                    <span class="detail-value">{{ inputs.temperature }}°C</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Humidity</span>
+                    <span class="detail-value">{{ inputs.humidity }}%</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">River Discharge</span>
+                    <span class="detail-value">{{ inputs.river_discharge }} m³/s</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Water Level</span>
+                    <span class="detail-value">{{ inputs.water_level }} m</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Elevation</span>
+                    <span class="detail-value">{{ inputs.elevation }} m</span>
+                </div>
+            </div>
+
+            <!-- Advisory -->
+            <div class="result-details" style="border-left: 3px solid var(--accent-red);">
+                <h4>🚨 Recommended Actions</h4>
+                <div class="advisory-grid">
+                    <div class="advisory-item">
+                        <div class="adv-icon">📢</div>
+                        <div class="adv-text">Issue Evacuation Advisory</div>
+                    </div>
+                    <div class="advisory-item">
+                        <div class="adv-icon">🏥</div>
+                        <div class="adv-text">Alert Medical Teams</div>
+                    </div>
+                    <div class="advisory-item">
+                        <div class="adv-icon">🚒</div>
+                        <div class="adv-text">Deploy Rescue Units</div>
+                    </div>
+                    <div class="advisory-item">
+                        <div class="adv-icon">📦</div>
+                        <div class="adv-text">Prepare Relief Supplies</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <a href="/predict" class="btn btn-primary" id="new-prediction-btn">🔍 New Prediction</a>
+                <a href="/" class="btn btn-outline" id="back-home-btn">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header" style="padding-top: 2rem;">
+            <h2>About Rising Waters</h2>
+            <p>A machine learning-powered flood prediction system designed for disaster preparedness and early warning.</p>
+        </div>
+
+        <div class="about-grid">
+            <!-- Project Overview -->
+            <div class="card about-card">
+                <h3>🌊 Project Overview</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem;">
+                    Rising Waters uses advanced classification algorithms to predict flood events
+                    based on meteorological data. The system analyzes rainfall patterns, humidity,
+                    river discharge, and other weather parameters to provide real-time flood risk
+                    assessments.
+                </p>
+                <ul>
+                    <li>Binary classification: Flood / No Flood</li>
+                    <li>Trained on 1,500+ historical weather records</li>
+                    <li>10 meteorological input features</li>
+                    <li>Real-time prediction via Flask web app</li>
+                </ul>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="card about-card">
+                <h3>🛠️ Technology Stack</h3>
+                <ul>
+                    <li><strong>Python 3.13</strong> — Core programming language</li>
+                    <li><strong>Scikit-learn</strong> — ML model training & evaluation</li>
+                    <li><strong>XGBoost</strong> — Best-performing gradient boosting</li>
+                    <li><strong>Pandas & NumPy</strong> — Data manipulation</li>
+                    <li><strong>Matplotlib & Seaborn</strong> — Visualization</li>
+                    <li><strong>Flask</strong> — Web application framework</li>
+                    <li><strong>Joblib</strong> — Model serialization</li>
+                </ul>
+            </div>
+
+            <!-- Features Used -->
+            <div class="card about-card">
+                <h3>📊 Input Features</h3>
+                <ul>
+                    {% for feature in features %}
+                        <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Data Pipeline -->
+            <div class="card about-card">
+                <h3>⚙️ Data Pipeline</h3>
+                <ul>
+                    <li>Missing value imputation (median)</li>
+                    <li>Outlier detection & treatment (IQR)</li>
+                    <li>Categorical encoding (YES/NO → 1/0)</li>
+                    <li>Feature scaling (StandardScaler)</li>
+                    <li>80/20 train-test split (stratified)</li>
+                    <li>Cross-validated model comparison</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Model Comparison -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Model Performance Comparison</h2>
+            <p>Four classification algorithms were trained and evaluated. The best model is deployed for predictions.</p>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <table class="models-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Algorithm</th>
+                        <th>Accuracy</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, acc in model_results.items() %}
+                    <tr {% if name == best_model %}class="best-row"{% endif %}>
+                        <td>{{ name }}</td>
+                        <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">
+                            {% if name == 'Decision Tree' %}DecisionTreeClassifier
+                            {% elif name == 'Random Forest' %}RandomForestClassifier
+                            {% elif name == 'KNN' %}KNeighborsClassifier
+                            {% elif name == 'XGBoost' %}XGBClassifier
+                            {% else %}{{ name }}{% endif %}
+                        </td>
+                        <td>
+                            <span class="accuracy-badge {% if acc >= 0.95 %}high{% else %}medium{% endif %}">
+                                {% if name == best_model %}🏆{% endif %}
+                                {{ "%.2f"|format(acc * 100) }}%
+                            </span>
+                        </td>
+                        <td>
+                            {% if name == best_model %}
+                                <span style="color: var(--accent-green);">● Deployed</span>
+                            {% else %}
+                                <span style="color: var(--text-muted);">○ Evaluated</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

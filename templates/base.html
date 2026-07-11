@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rising Waters — A Machine Learning approach to flood prediction. Predict flood risk using weather data with advanced ML models.">
+    <title>{% block title %}Rising Waters{% endblock %} | Flood Prediction System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand">
+                <div class="logo-icon">🌊</div>
+                <div class="brand-text"><span>Rising</span> Waters</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" id="nav-home">Home</a></li>
+                <li><a href="/predict" id="nav-predict">Predict</a></li>
+                <li><a href="/about" id="nav-about">About</a></li>
+                <li><a href="/predict" class="nav-cta" id="nav-cta">🔍 Run Prediction</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">
+                            {% if category == 'error' %}⚠️{% else %}✅{% endif %}
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/predict">Predict</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+            <p>&copy; 2026 Rising Waters — Machine Learning Flood Prediction System</p>
+            <p style="margin-top: 0.5rem; font-size: 0.75rem;">Powered by XGBoost &middot; Built with Flask &middot; Designed for Disaster Preparedness</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
